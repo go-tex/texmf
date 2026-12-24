@@ -244,6 +244,44 @@ var Natbib = Bundle{
 	},
 }
 
+// placeinsVersion is the pinned release, a TeX Live package REVISION for the
+// reason natbibVersion is. Raising it means raising the digest and the URL in
+// the same commit.
+const placeinsVersion = "r77682"
+
+// placeinsCTANVersion is what CTAN calls the package; it is not used in a URL.
+const placeinsCTANVersion = "2.2"
+
+// Placeins is placeins: \FloatBarrier, and its [section] option, which keep
+// floats from drifting past a point in the document.
+//
+// Without it \FloatBarrier is undefined, so a paper's floats are placed as if
+// its author had never written the barrier and pages break elsewhere
+// (go-tex/engine#1072: 12 papers of a 154-paper arXiv corpus load the package).
+//
+// TeX Live's runtime package is the one file an engine wants, placeins.sty,
+// public domain (tlpobj "catalogue-license pd", revision 77682, read
+// 2026-12-24).
+var Placeins = Bundle{
+	Name:     "placeins",
+	Version:  placeinsVersion,
+	SHA256:   "ebb7331c8c769993ff30281b3f4d97267ec7cb2efca0388816ac7f3d929aeaec",
+	Prefixes: []string{"tex/latex/placeins/"},
+	Provides: []string{"placeins"},
+	Sources: []Source{
+		OCISource{
+			Registry:   "ghcr.io",
+			Repository: "go-tex/texmf/placeins",
+			Reference:  placeinsVersion,
+			Label:      "ghcr.io/go-tex/texmf/placeins:" + placeinsVersion,
+		},
+		HTTPSource{
+			URL:   "https://mirror.ctan.org/systems/texlive/tlnet/archive/placeins." + placeinsVersion + ".tar.xz",
+			Label: "TeX Live tlnet, placeins " + placeinsVersion + " (CTAN " + placeinsCTANVersion + ")",
+		},
+	},
+}
+
 // Requires names the bundles a bundle cannot load without, innermost first. It is
 // a fact about the packages, not about any one caller, so it belongs beside the
 // pins rather than in whatever program happens to fetch them.
@@ -330,6 +368,7 @@ var Inconsolata = Bundle{
 var All = map[string]Bundle{
 	Beamer.Name:     Beamer,
 	Natbib.Name:     Natbib,
+	Placeins.Name:   Placeins,
 	PGF.Name:        PGF,
 	PGFPlots.Name:   PGFPlots,
 	Translator.Name: Translator,

@@ -61,6 +61,11 @@ fleet's own, and it bounds what a stream NEEDS rather than believing the window
 its header declares, which is the only safe way to decompress an archive fetched
 over the network: the digest of a bomb is still a digest.
 
+`texmf.Placeins` is the same kind of gap: without `placeins.sty` (public domain,
+CTAN 2.2) `\FloatBarrier` is undefined, so floats drift past the points their
+author set, and 12 papers of the same 154-paper corpus load the package
+(go-tex/engine#1072).
+
 Fonts ride the same route: `texmf.Inconsolata` (answers `zi4` and `inconsolata`,
 SIL OFL 1.1) is the monospaced face acmart asks for, so `\texttt` takes the same
 advance as under a reference build.
