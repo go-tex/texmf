@@ -150,6 +150,18 @@ func TestATruncatedXZStreamIsAnError(t *testing.T) {
 	}
 }
 
+// \usepackage{placeins} reaches its bundle; without the entry \FloatBarrier is
+// undefined in every document that loads the package.
+func TestPlaceinsIsReachable(t *testing.T) {
+	b, ok := Lookup("placeins")
+	if !ok || b.Name != Placeins.Name {
+		t.Fatalf("Lookup(%q) = %q, %v", "placeins", b.Name, ok)
+	}
+	if len(b.Sources) == 0 || len(b.Prefixes) == 0 || len(b.SHA256) != 64 {
+		t.Errorf("the placeins entry is incomplete: %+v", b)
+	}
+}
+
 // The catalogue reaches natbib by the bundle's name and by each package name a
 // document would write, which is the whole point of Provides: no document says
 // \usepackage{natbib} to get bibentry.
