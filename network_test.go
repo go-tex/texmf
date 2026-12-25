@@ -91,7 +91,8 @@ func TestMirrorMatchesThePin(t *testing.T) {
 	// measured 2026-11-22, libertinus, linuxlibertine and natbib answer an anonymous
 	// 401 (private packages), so iterating All would be red until their visibility is
 	// changed in the package settings, which no API call does.
-	for _, b := range []Bundle{Beamer, Inconsolata} {
+	// Placeins: published 2026-12-25 (publish run 51836546519), package API reads public.
+	for _, b := range []Bundle{Beamer, Inconsolata, Placeins} {
 		t.Run(b.Name+"@"+b.Version, func(t *testing.T) {
 			var oci Source
 			for _, s := range b.Sources {
